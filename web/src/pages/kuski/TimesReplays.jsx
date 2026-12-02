@@ -179,7 +179,7 @@ const TimesReplays = ({ KuskiIndex, collapse }) => {
           <ListCell width={155}>Driven</ListCell>
           <ListCell width={155}></ListCell>
           <ListCell width={100}>FPS Limit</ListCell>
-          <ListCell width={type !== 'runsAndReplays' ? 265 : 295}>
+          <ListCell width={type === 'runsAndReplays' ? 293 : 265}>
             Replay
           </ListCell>
           <ListCell>
@@ -322,8 +322,10 @@ const TimesReplays = ({ KuskiIndex, collapse }) => {
                         parse="X"
                       />
                     </ListCell>
-                    <ListCell width={type !== 'runsAndReplays' ? 38 : 10} />
-                    <ListCell width={100}>{time.FPSLimit || '-'}</ListCell>
+                    <ListCell width={10} />
+                    <ListCell width={type === 'runsAndReplays' ? 100 : 128}>
+                      {time.FPSLimit || '-'}
+                    </ListCell>
                     <ListCell>
                       {(isMobile || hover === time.TimeIndex) &&
                         time.TimeFileData && (
