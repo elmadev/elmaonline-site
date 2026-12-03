@@ -14,15 +14,7 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import { Column, Row } from 'components/Containers';
 import { parseTimeHundreds, parsedTimeToString } from 'utils/recTime';
-
-const finishedTypes = {
-  B: 'Finished (Apple Bug)',
-  D: 'Dead',
-  E: 'Escaped',
-  F: 'Finished',
-  S: 'Spied',
-  X: 'Cheated',
-};
+import { getFinishedType } from 'utils/eol';
 
 export default function Preview({
   previewRec,
@@ -113,7 +105,7 @@ export default function Preview({
               </p>
               {has(previewRec, 'Apples') && (
                 <Comment>
-                  {finishedTypes[previewRec.Finished]}
+                  {getFinishedType(previewRec.Finished)}
                   <br />
                   {previewRec.Apples} Apples
                   <br />

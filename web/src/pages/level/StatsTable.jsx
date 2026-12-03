@@ -5,15 +5,7 @@ import Loading from 'components/Loading';
 import { sumBy, round, maxBy, minBy } from 'lodash';
 import LocalTime from 'components/LocalTime';
 import styled from '@emotion/styled';
-
-const finishedTypes = {
-  B: 'Finished (Apple Bug)',
-  D: 'Dead',
-  E: 'Escaped',
-  F: 'Finished',
-  S: 'Spied',
-  X: 'Cheated',
-};
+import { getFinishedType } from 'utils/eol';
 
 const StatsTable = ({ data, loading }) => {
   if (loading) return <Loading />;
@@ -82,7 +74,7 @@ const StatsTable = ({ data, loading }) => {
           return (
             <ListRow>
               <ListCell right width={100}>
-                {finishedTypes[row.Finished]}
+                {getFinishedType(row.Finished)}
               </ListCell>
               <ListCell right width={200}>
                 {row.RunCount}
