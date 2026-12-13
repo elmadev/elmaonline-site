@@ -42,6 +42,23 @@ const Menus = ({ name, hideFilter }) => {
     getRecordsOnly,
   } = useStoreActions(actions => actions.LevelPack);
 
+  const filter =
+    kuskisFilter.length > 0
+      ? 'kuski'
+      : team
+        ? 'team'
+        : country
+          ? 'country'
+          : null;
+  const filterValue =
+    kuskisFilter.length > 0
+      ? kuskisFilter.map(k => k.KuskiIndex).join(',')
+      : team
+        ? team
+        : country
+          ? country
+          : null;
+
   return (
     <Settings>
       {openSettings || openFilter ? (
@@ -68,14 +85,14 @@ const Menus = ({ name, hideFilter }) => {
                     getStats({
                       name,
                       eolOnly: showLegacy ? 0 : 1,
-                      filterValue: id,
                       filter: 'country',
+                      filterValue: id,
                     });
                     getRecordsOnly({
                       name,
                       eolOnly: showLegacy ? 0 : 1,
-                      filterValue: id,
                       filter: 'country',
+                      filterValue: id,
                     });
                   }}
                 />
@@ -91,14 +108,14 @@ const Menus = ({ name, hideFilter }) => {
                     getStats({
                       name,
                       eolOnly: showLegacy ? 0 : 1,
-                      filterValue: id,
                       filter: 'team',
+                      filterValue: id,
                     });
                     getRecordsOnly({
                       name,
                       eolOnly: showLegacy ? 0 : 1,
-                      filterValue: id,
                       filter: 'team',
+                      filterValue: id,
                     });
                   }}
                 />
@@ -120,18 +137,18 @@ const Menus = ({ name, hideFilter }) => {
                       getStats({
                         name,
                         eolOnly: showLegacy ? 0 : 1,
+                        filter: 'kuski',
                         filterValue: kuskisFilter
                           .map(k => k.KuskiIndex)
                           .join(','),
-                        filter: 'kuski',
                       });
                       getRecordsOnly({
                         name,
                         eolOnly: showLegacy ? 0 : 1,
+                        filter: 'kuski',
                         filterValue: kuskisFilter
                           .map(k => k.KuskiIndex)
                           .join(','),
-                        filter: 'kuski',
                       });
                     }}
                   >
@@ -265,8 +282,18 @@ const Menus = ({ name, hideFilter }) => {
           <Button
             icon="refresh"
             onClick={() => {
-              getStats({ name, eolOnly: showLegacy ? 0 : 1 });
-              getRecordsOnly({ name, eolOnly: showLegacy ? 0 : 1 });
+              getStats({
+                name,
+                eolOnly: showLegacy ? 0 : 1,
+                filter,
+                filterValue,
+              });
+              getRecordsOnly({
+                name,
+                eolOnly: showLegacy ? 0 : 1,
+                filter,
+                filterValue,
+              });
             }}
             naked
           >
