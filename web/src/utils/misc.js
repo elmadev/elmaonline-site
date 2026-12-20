@@ -164,3 +164,12 @@ export const colorPool = [
   '#2ec6c7',
   '#990000',
 ];
+
+export const getFilterParams = (team, country, kuskisFilter) =>
+  kuskisFilter.length
+    ? ['kuski', kuskisFilter.map(k => k.KuskiIndex).join(',')]
+    : team
+      ? ['team', team]
+      : country
+        ? ['country', country]
+        : [null, null];
