@@ -28,6 +28,7 @@ const LGRListCard = ({ lgr }: LGRListCardProps) => {
   return (
     <Link to={`../lgr/${lgr.LGRName}`}>
       <LGRCard
+        data-snow
         raised={raised}
         onMouseOver={() => setRaised(true)}
         onMouseLeave={() => setRaised(false)}

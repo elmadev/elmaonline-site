@@ -43,6 +43,7 @@ export default function ReplayCard({
 
   return (
     <RecCard
+      data-snow
       raised={raised}
       onMouseOver={() => setRaised(true)}
       onMouseLeave={() => setRaised(false)}

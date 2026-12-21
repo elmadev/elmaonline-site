@@ -88,7 +88,7 @@ const BattleCard = ({ battle = null }: BattleCardProps) => {
 
   return (
     <Grid item xs={12}>
-      <CardFlex>
+      <CardFlex data-snow>
         <Grid container spacing={0}>
           <Grid item xs={12} md={6}>
             <CardContent>

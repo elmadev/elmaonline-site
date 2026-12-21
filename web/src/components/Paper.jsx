@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 
-export const Paper = styled.div`
+const PaperBase = styled.div`
   display: flex;
   flex-direction: ${p => (p.row ? 'row' : 'column')};
   width: ${p =>
@@ -23,6 +23,9 @@ export const Paper = styled.div`
       ? '0px 1px 5px 0px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 3px 1px -2px rgba(0,0,0,0.12)'
       : 'none'};
 `;
+
+// data-snow: lets the seasonal snowfall settle on top of every paper
+export const Paper = props => <PaperBase data-snow {...props} />;
 
 export const Content = styled.div`
   margin: ${p => p.theme.padMedium};

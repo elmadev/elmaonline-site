@@ -31,6 +31,7 @@ export default function LevelCard({ level }: LevelCardProps) {
 
   return (
     <LevCard
+      data-snow
       raised={raised}
       onMouseOver={() => setRaised(true)}
       onMouseLeave={() => setRaised(false)}

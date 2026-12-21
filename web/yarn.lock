@@ -779,6 +779,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@encrivolabs/snow@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@encrivolabs/snow@npm:0.1.0"
+  peerDependencies:
+    react: ">=18"
+  peerDependenciesMeta:
+    react:
+      optional: true
+  checksum: 10c0/eac4501bab04106c285c9edbe291e7efa47f14843e0912be7c58aac0285f0f947af792a8184e8b1e99a17255b14012b1079a064355fea95e04d6c9c7877b4790
+  languageName: node
+  linkType: hard
+
 "@esbuild-plugins/node-globals-polyfill@npm:^0.2.3":
   version: 0.2.3
   resolution: "@esbuild-plugins/node-globals-polyfill@npm:0.2.3"
@@ -4942,6 +4954,7 @@ __metadata:
     "@emotion/babel-plugin": "npm:^11.13.5"
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
+    "@encrivolabs/snow": "npm:^0.1.0"
     "@esbuild-plugins/node-globals-polyfill": "npm:^0.2.3"
     "@esbuild-plugins/node-modules-polyfill": "npm:^0.2.2"
     "@eslint/js": "npm:^9.14.0"

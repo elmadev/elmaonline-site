@@ -25,7 +25,7 @@ const CupWidget = ({ onCross = null }) => {
 
   return (
     <Grid item xs={12}>
-      <Card>
+      <Card data-snow>
         {onCross ? (
           <span title="Hide section">
             <Cross onClick={() => onCross()} />

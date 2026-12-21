@@ -5,6 +5,12 @@ const GlobalStyle = () => {
   return (
     <Global
       styles={css`
+        :root {
+          --encrivo-snow-toggle-bg: ${theme.paperBackground};
+          --encrivo-snow-toggle-border: ${theme.borderColor};
+          --encrivo-snow-toggle-color: ${theme.primary};
+          --encrivo-snow-toggle-color-off: ${theme.lightTextColor};
+        }
         html {
           color: ${theme.fontColor};
           font-weight: 100;
