@@ -67,16 +67,6 @@ const Players = async () => {
   return get;
 };
 
-const TeamsSearch = async (query, offset) => {
-  const get = await Team.findAll({
-    where: { Team: { [Op.like]: `${like(query)}%` } },
-    limit: searchPageLimit(offset),
-    order: [['Team', 'ASC']],
-    offset: searchOffset(offset),
-  });
-  return get;
-};
-
 const NotifSettings = async KuskiIndex => {
   const get = await Setting.findOne({
     where: { KuskiIndex },
@@ -340,10 +330,6 @@ router
     } else {
       res.sendStatus(401);
     }
-  })
-  .get('/searchTeam/:query/:offset', async (req, res) => {
-    const teams = await TeamsSearch(req.params.query, req.params.offset);
-    res.json(teams);
   })
   .get('/search/:query/:offset', async (req, res) => {
     const players = await PlayersSearch(req.params.query, req.params.offset);

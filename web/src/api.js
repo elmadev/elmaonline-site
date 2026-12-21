@@ -472,8 +472,6 @@ export const LatestBattleReplays = limit =>
 // players
 export const PlayersSearch = data =>
   api.get(`player/search/${data.q}/${data.offset}`);
-export const TeamsSearch = data =>
-  api.get(`player/searchTeam/${data.q}/${data.offset}`);
 export const UserInfo = KuskiIndex => api.get(`player/${KuskiIndex}`);
 export const UserInfoByIdentifier = data =>
   api.get(`player/${data.IdentifierType}/${data.KuskiIdentifier}`);
@@ -493,6 +491,8 @@ export const PlayerRecords = (KuskiIndex, opts) =>
 
 // teams
 export const Teams = () => api.get('teams');
+export const TeamsSearch = data =>
+  api.get(`teams/search/${data.q}/${data.offset}`);
 export const TeamMembers = Team => api.get(`teams/${Team}`);
 
 // chat
