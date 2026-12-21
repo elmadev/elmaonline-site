@@ -13,6 +13,7 @@ import { ListCell, ListContainer, ListHeader, ListRow } from 'components/List';
 import { FixedSizeList as List } from 'react-window';
 import useElementSize from 'utils/useWindowSize';
 import { Column, Row } from 'components/Containers';
+import { getFilterParams } from 'utils/misc';
 
 const LevelPopup = ({
   levelId,
@@ -43,22 +44,7 @@ const LevelPopup = ({
   const listHeight =
     LevelPopUpConSize.height - 50 - HeaderConRef?.current?.clientHeight - 40;
 
-  const filter =
-    kuskisFilter.length > 0
-      ? 'kuski'
-      : team
-        ? 'team'
-        : country
-          ? 'country'
-          : null;
-  const filterValue =
-    kuskisFilter.length > 0
-      ? kuskisFilter.map(k => k.KuskiIndex).join(',')
-      : team
-        ? team
-        : country
-          ? country
-          : null;
+  const [filter, filterValue] = getFilterParams(team, country, kuskisFilter);
 
   useEffect(() => {
     if (levelId !== -1) {

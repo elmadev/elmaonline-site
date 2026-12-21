@@ -15,6 +15,7 @@ import FieldBoolean from 'components/FieldBoolean';
 import { Dropdown } from 'components/Inputs';
 import { Row } from 'components/Containers';
 import { KuskiAutoComplete } from 'components/AutoComplete';
+import { getFilterParams } from 'utils/misc';
 
 const Menus = ({ name, hideFilter }) => {
   const [openSettings, setOpenSettings] = useState(false);
@@ -42,22 +43,7 @@ const Menus = ({ name, hideFilter }) => {
     getRecordsOnly,
   } = useStoreActions(actions => actions.LevelPack);
 
-  const filter =
-    kuskisFilter.length > 0
-      ? 'kuski'
-      : team
-        ? 'team'
-        : country
-          ? 'country'
-          : null;
-  const filterValue =
-    kuskisFilter.length > 0
-      ? kuskisFilter.map(k => k.KuskiIndex).join(',')
-      : team
-        ? team
-        : country
-          ? country
-          : null;
+  const [filter, filterValue] = getFilterParams(team, country, kuskisFilter);
 
   return (
     <Settings>
