@@ -31,6 +31,7 @@ const LevelPopup = ({
     settings: { showLegacy },
     team,
     country,
+    kuskisFilter,
   } = useStoreState(state => state.LevelPack);
   const { getPersonalAllFinished, getLevelBesttimes, getLevelMultiBesttimes } =
     useStoreActions(actions => actions.LevelPack);
@@ -41,6 +42,23 @@ const LevelPopup = ({
   const LevelPopUpConSize = useElementSize();
   const listHeight =
     LevelPopUpConSize.height - 50 - HeaderConRef?.current?.clientHeight - 40;
+
+  const filter =
+    kuskisFilter.length > 0
+      ? 'kuski'
+      : team
+        ? 'team'
+        : country
+          ? 'country'
+          : null;
+  const filterValue =
+    kuskisFilter.length > 0
+      ? kuskisFilter.map(k => k.KuskiIndex).join(',')
+      : team
+        ? team
+        : country
+          ? country
+          : null;
 
   useEffect(() => {
     if (levelId !== -1) {
@@ -58,8 +76,8 @@ const LevelPopup = ({
           levelId,
           limit: timesLimit,
           eolOnly: showLegacy ? 0 : 1,
-          filter: team ? 'team' : country ? 'country' : null,
-          filterValue: team ? team : country ? country : null,
+          filter,
+          filterValue,
         });
       }
     }

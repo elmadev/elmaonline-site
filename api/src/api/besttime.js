@@ -13,6 +13,7 @@ import {
   LegacyBesttime,
   TimeFile,
 } from '#data/models';
+import { Op } from 'sequelize';
 
 const router = express.Router();
 
@@ -30,6 +31,7 @@ export const getTimes = async (
   eolOnly = 0,
   Country,
   TeamIndex,
+  kuskis,
 ) => {
   const lev = await levelInfo(LevelIndex);
   if (!lev || lev.Locked || lev.Hidden) return [];
@@ -54,6 +56,9 @@ export const getTimes = async (
   }
   if (TeamIndex) {
     kuskiInclude.where = { TeamIndex };
+  }
+  if (kuskis) {
+    kuskiInclude.where = { KuskiIndex: { [Op.in]: kuskis.split(',') } };
   }
   const times = await timeTable.findAll({
     where: { LevelIndex },
@@ -381,6 +386,7 @@ router
         parseInt(req.params.eolOnly, 10),
         req.params.filter === 'country' ? req.params.filterValue : null,
         req.params.filter === 'team' ? req.params.filterValue : null,
+        req.params.filter === 'kuski' ? req.params.filterValue : null,
       );
       res.json(data);
     },
