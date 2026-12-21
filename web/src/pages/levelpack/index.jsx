@@ -23,6 +23,7 @@ import Menus from './Menus';
 import RecordHistory from './RecordHistory';
 import PlayStats from './PlayStats';
 import FavStar from '../levels/FavStar';
+import { getFilterParams } from 'utils/misc';
 
 const LevelPack = () => {
   const { name, tab, subTab } = useParams({ strict: false });
@@ -33,6 +34,9 @@ const LevelPack = () => {
     multiHighlight,
     personalKuski,
     settings: { highlightWeeks, showLegacy },
+    team,
+    country,
+    kuskisFilter,
   } = useStoreState(state => state.LevelPack);
 
   const {
@@ -54,6 +58,8 @@ const LevelPack = () => {
     ['LevelPackLevelStats', 1, name],
     async () => LevelPackLevelStats(1, name),
   );
+
+  const [filter, filterValue] = getFilterParams(team, country, kuskisFilter);
 
   useEffect(() => {
     if (levelPackInfo.LevelPackName !== name) {
@@ -81,8 +87,13 @@ const LevelPack = () => {
   useEffect(() => {
     if (lastShowLegacy.current !== showLegacy) {
       lastShowLegacy.current = showLegacy;
-      getRecordsOnly({ name, eolOnly: showLegacy ? 0 : 1 });
-      getStats({ name, eolOnly: showLegacy ? 0 : 1 });
+      getRecordsOnly({
+        name,
+        eolOnly: showLegacy ? 0 : 1,
+        filter,
+        filterValue,
+      });
+      getStats({ name, eolOnly: showLegacy ? 0 : 1, filter, filterValue });
       if (personalKuski !== '') {
         getPersonalTimes({
           PersonalKuskiIndex: personalKuski,
