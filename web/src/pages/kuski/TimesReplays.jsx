@@ -41,6 +41,7 @@ import Preview from './Preview';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { downloadRec } from 'utils/misc';
 import Feedback from 'components/Feedback';
+import { getFinishedType } from 'utils/eol';
 
 const TimesReplays = ({ KuskiIndex, collapse }) => {
   const [type, setType] = useState('timesAndReplays');
@@ -176,12 +177,21 @@ const TimesReplays = ({ KuskiIndex, collapse }) => {
         <ListHeader>
           <ListCell width={120}>Level</ListCell>
           <ListCell width={120}>Time</ListCell>
-          <ListCell width={155}>Driven</ListCell>
-          <ListCell width={155}></ListCell>
-          <ListCell width={100}>FPS Limit</ListCell>
-          <ListCell width={type !== 'runsAndReplays' ? 265 : 295}>
-            Replay
-          </ListCell>
+          {type === 'runsAndReplays' ? (
+            <>
+              <ListCell width={250}>Driven</ListCell>
+              <ListCell width={120}>FPS Limit</ListCell>
+              <ListCell width={140}>Finish Type</ListCell>
+              <ListCell width={193}>Replay</ListCell>
+            </>
+          ) : (
+            <>
+              <ListCell width={155}>Driven</ListCell>
+              <ListCell width={155}></ListCell>
+              <ListCell width={100}>FPS Limit</ListCell>
+              <ListCell width={265}>Replay</ListCell>
+            </>
+          )}
           <ListCell>
             <RadioGroup
               aria-label="type"
@@ -315,15 +325,34 @@ const TimesReplays = ({ KuskiIndex, collapse }) => {
                         <Time time={time.Time} />
                       )}
                     </ListCell>
-                    <ListCell width={300}>
-                      <LocalTime
-                        date={time.Driven}
-                        format="eee d MMM yyyy HH:mm:ss"
-                        parse="X"
-                      />
-                    </ListCell>
-                    <ListCell width={type !== 'runsAndReplays' ? 38 : 10} />
-                    <ListCell width={100}>{time.FPSLimit || '-'}</ListCell>
+                    {type === 'runsAndReplays' ? (
+                      <>
+                        <ListCell width={250}>
+                          <LocalTime
+                            date={time.Driven}
+                            format="eee d MMM yyyy HH:mm:ss"
+                            parse="X"
+                          />
+                        </ListCell>
+                        <ListCell width={120}>{time.FPSLimit || '-'}</ListCell>
+                        <ListCell width={140}>
+                          {getFinishedType(time.Finished)}
+                        </ListCell>
+                      </>
+                    ) : (
+                      <>
+                        <ListCell width={300}>
+                          <LocalTime
+                            date={time.Driven}
+                            format="eee d MMM yyyy HH:mm:ss"
+                            parse="X"
+                          />
+                        </ListCell>
+                        <ListCell width={10} />
+                        <ListCell width={128}>{time.FPSLimit || '-'}</ListCell>
+                      </>
+                    )}
+
                     <ListCell>
                       {(isMobile || hover === time.TimeIndex) &&
                         time.TimeFileData && (

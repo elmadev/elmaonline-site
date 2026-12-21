@@ -34,3 +34,15 @@ export const getBattleTypes = () => {
   // arr, object
   return [arr, fromPairs(arr)];
 };
+
+export const getFinishedType = finished => {
+  const finishedTypes = {
+    B: 'Finished (Apple Bug)',
+    D: 'Died',
+    E: 'Escaped',
+    F: 'Finished',
+    S: 'Spied',
+    X: 'Cheated',
+  };
+  return finishedTypes[finished] ?? 'Unknown';
+};
