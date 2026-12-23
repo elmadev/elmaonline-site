@@ -1,6 +1,9 @@
 {
   "name": "elmaonline-site",
   "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "postinstall": "yarn install:all",
     "install:all": "cd api && corepack yarn && cd ../web && corepack yarn && cd ../discord && corepack yarn",
