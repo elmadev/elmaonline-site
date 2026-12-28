@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styled from '@emotion/styled';
 import { useStoreState, useStoreActions } from 'easy-peasy';
 import { ExpandLess as CloseIcon } from '@mui/icons-material';
@@ -45,6 +45,19 @@ const Menus = ({ name, hideFilter }) => {
 
   const [filter, filterValue] = getFilterParams(team, country, kuskisFilter);
 
+  // Save values for currently selected country or team in case
+  // toggling off legacy times would remove them from the list.
+  const [lastCountry, setLastCountry] = useState(null);
+  const [lastTeam, setLastTeam] = useState(null);
+
+  useEffect(() => {
+    const matchedCountry = countries.find(c => c.id === country);
+    const matchedTeam = teams.find(t => t.id === team);
+
+    if (matchedCountry) setLastCountry(matchedCountry);
+    if (matchedTeam) setLastTeam(matchedTeam);
+  }, [countries, teams, country, team]);
+
   return (
     <Settings>
       {openSettings || openFilter ? (
@@ -61,7 +74,13 @@ const Menus = ({ name, hideFilter }) => {
                 </SettingsHeader>
                 <Dropdown
                   name="Country"
-                  options={countries}
+                  options={
+                    country &&
+                    lastCountry &&
+                    !countries.some(c => c.id === country)
+                      ? [...countries, lastCountry]
+                      : countries
+                  }
                   selected={country}
                   width={200}
                   update={id => {
@@ -84,7 +103,11 @@ const Menus = ({ name, hideFilter }) => {
                 />
                 <Dropdown
                   name="Team"
-                  options={teams}
+                  options={
+                    team && lastTeam && !teams.some(t => t.id === team)
+                      ? [...teams, lastTeam]
+                      : teams
+                  }
                   selected={team}
                   width={200}
                   update={id => {
