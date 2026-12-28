@@ -159,11 +159,7 @@ export const ListCell = ({
   cutText = false,
   minWidth,
 }: ListCellProps) => {
-  const cellTitle = title
-    ? title
-    : typeof children === 'string'
-      ? children
-      : '';
+  const cellTitle = title ? title : '';
   if (to) {
     return (
       <Cell
