@@ -751,15 +751,13 @@ export const totalTimes = (times, filters, includeCount = false) => {
       });
     }
   });
-  teams.sort((a, b) => a.name.localeCompare(b.name));
-  countries.sort((a, b) => a.name.localeCompare(b.name));
   if (filters) {
     return {
       tts: includeCount
         ? tts
         : tts.filter(x => x.count === nonExcludedLevelCount),
-      teams,
-      countries,
+      teams: teams.sort((a, b) => a.name.localeCompare(b.name)),
+      countries: countries.sort((a, b) => a.name.localeCompare(b.name)),
       kuskis: kuskiFilter.sort((a, b) => a.Kuski.localeCompare(b.Kuski)),
     };
   }
